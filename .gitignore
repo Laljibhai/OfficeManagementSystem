@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+
+# Zip files
+*.zip
+
+# Logs
+*.log
+
+# Build folders
+dist/
+build/
+
+# VS Code settings
+.vscode/
