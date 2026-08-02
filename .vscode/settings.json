@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "database": "office_management",
+            "username": "postgres",
+            "name": "office management",
+            "password": "123"
+        }
+    ],
+    "postman.settings.dotenv-detection-notification-visibility": false
+}
