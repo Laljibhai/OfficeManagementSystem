@@ -66,6 +66,18 @@ const getDashboard = async (req, res) => {
         ON t.assigned_to = w.worker_id
     ORDER BY t.created_at DESC
     LIMIT 5
+`); 
+
+const notifications = await pool.query(`
+SELECT
+    task_title,
+    due_date,
+    status
+FROM tasks
+WHERE due_date <= CURRENT_DATE + INTERVAL '3 day'
+AND status <> 'Completed'
+ORDER BY due_date
+LIMIT 5
 `);
 
         res.json({
@@ -89,7 +101,8 @@ const getDashboard = async (req, res) => {
                 count: Number(item.count)
             })),
             recentProjects: recentProjects.rows,
-            recentTasks: recentTasks.rows
+            recentTasks: recentTasks.rows,
+            notifications: notifications.rows
         });
 
     } catch (err) {

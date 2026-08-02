@@ -1,3 +1,4 @@
+import NotificationCard from "../../components/Dashboard/NotificationCard";
 import RecentTasks from "../../components/Dashboard/RecentTasks";
 import RecentProjects from "../../components/Dashboard/RecentProjects";
 import AttendanceChart from "../../components/Dashboard/AttendanceChart";
@@ -30,7 +31,8 @@ function Dashboard() {
     taskStatus: [],
     monthlyAttendance: [],
     recentProjects: [],
-    recentTasks: []
+    recentTasks: [],
+    notifications: []
   });
 
   const token = localStorage.getItem("token");
@@ -118,40 +120,40 @@ function Dashboard() {
         </div>
 
       </div>
+      {/* Attendance */}
       <div className="row">
-
         <div className="col-12">
-
           <AttendanceChart
             data={dashboard.monthlyAttendance}
           />
-
-          <div className="row">
-
-            <div className="col-12">
-
-              <RecentProjects
-                data={dashboard.recentProjects}
-              />
-
-              <div className="row">
-
-                <div className="col-12">
-
-                  <RecentTasks
-                    data={dashboard.recentTasks}
-                  />
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
+      </div>
 
+      {/* Recent Projects */}
+      <div className="row">
+        <div className="col-12">
+          <RecentProjects
+            data={dashboard.recentProjects}
+          />
+        </div>
+      </div>
+
+      {/* Recent Tasks */}
+      <div className="row">
+        <div className="col-12">
+          <RecentTasks
+            data={dashboard.recentTasks}
+          />
+        </div>
+      </div>
+
+      {/* Notifications */}
+      <div className="row">
+        <div className="col-12">
+          <NotificationCard
+            data={dashboard.notifications}
+          />
+        </div>
       </div>
 
     </div>
